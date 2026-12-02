@@ -1,0 +1,25 @@
+# 依賴與建置產物
+node_modules/
+dist/
+artifacts/
+dist-slides/
+.temp-build/
+
+# 環境與編輯器
+.DS_Store
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+
+# 日誌
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# 工具鏈與 IDE 快取（不需要進版本庫）
+.codebuddy/
+.genie/
+.cloudstudio
+docs/
