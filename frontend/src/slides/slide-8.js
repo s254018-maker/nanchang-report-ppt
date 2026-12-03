@@ -8,7 +8,7 @@ window.slideDataMap.set(8, `
   <div class="relative h-full px-24 pt-14 pb-12 flex flex-col">
     <div class="flex items-center justify-between">
       <div class="flex items-center gap-4">
-        <span class="px-4 py-1.5 bg-[#1f4e79] text-white text-sm tracking-[0.3em] rounded-sm">現代城市與科技</span>
+        <span data-reveal data-delay="1" class="px-4 py-1.5 bg-[#1f4e79] text-white text-sm tracking-[0.3em] rounded-sm">現代城市與科技</span>
         <span class="text-[#7fb3e0]/60 text-sm tracking-[0.25em]">URBAN · 城市規劃</span>
       </div>
       <div class="text-white/25 text-xs tracking-[0.25em]">03 / 現代城市</div>
@@ -54,13 +54,13 @@ window.slideDataMap.set(8, `
       <!-- 左側圖片 -->
       <div class="flex-1 grid grid-rows-2 gap-4">
         <div class="relative rounded overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.5)] border border-white/10">
-          <img src="/assets/images/1796223441021222934-1796223160055-dcrzbjjn-IMG_4081.jpeg" alt="走過的路" class="w-full h-full object-cover" />
+          <img data-reveal="img" data-delay="1" src="assets/images/1796223441021222934-1796223160055-dcrzbjjn-IMG_4081.jpeg" alt="走過的路" class="w-full h-full object-cover" />
           <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 to-transparent px-5 pb-3.5 pt-14">
             <p class="text-white text-[13px]">「走過的路」· 街牌記憶牆</p>
           </div>
         </div>
         <div class="relative rounded overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.5)] border border-white/10">
-          <img src="/assets/images/1796223441232369966-1796223159976-zka0ejpd-IMG_4085.jpeg" alt="城市規劃時間軸" class="w-full h-full object-cover" />
+          <img data-reveal="img" data-delay="2" src="assets/images/1796223441232369966-1796223159976-zka0ejpd-IMG_4085.jpeg" alt="城市規劃時間軸" class="w-full h-full object-cover" />
           <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 to-transparent px-5 pb-3.5 pt-14">
             <p class="text-white text-[13px]">發展時間軸 · 2001—2020 城市總體規劃</p>
           </div>

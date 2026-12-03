@@ -1,4 +1,5 @@
 import './styles/main.css'
+import './styles/transitions.css'
 import { PPTController } from './js/ppt-controller.js'
 
 // 页面加载完成后初始化

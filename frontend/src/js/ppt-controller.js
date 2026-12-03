@@ -1,9 +1,12 @@
 
+import { ThemeTransition, THEME_TRANSITIONS } from './theme-transition.js'
+
 export class PPTController {
     constructor() {
         this.currentIndex = 0
         this.slides = []
         this.totalSlides = 0
+        this.themeTransition = new ThemeTransition()
         
         this.viewport = document.getElementById('ppt-viewport')
         this.prevBtn = document.getElementById('prevBtn')
@@ -188,17 +191,33 @@ export class PPTController {
     
     goToSlide(index) {
         if (index < 0 || index >= this.totalSlides) return
-        
+        if (index === this.currentIndex) return
+
+        const dir = index > this.currentIndex ? 'enter-next' : 'enter-prev'
+
         // 移除当前激活状态
         this.slides[this.currentIndex].classList.remove('active')
-        
-        // 设置新的激活状态
+
+        // 设置新的激活状态（带方向感）
         this.currentIndex = index
-        this.slides[this.currentIndex].classList.add('active')
-        
+        const target = this.slides[this.currentIndex]
+        target.classList.remove('enter-next', 'enter-prev')
+        target.classList.add(dir, 'active')
+
+        // 下一帧移除方向类，让元素回到原位
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => target.classList.remove(dir))
+        })
+
+        // 若進入四大主題首頁，播放主題過場
+        const pageNum = index + 1
+        if (THEME_TRANSITIONS[pageNum]) {
+            this.themeTransition.play(pageNum)
+        }
+
         // 更新 URL 参数
-        this.updateUrlPage(index + 1)
-        
+        this.updateUrlPage(pageNum)
+
         this.updateUI()
     }
     

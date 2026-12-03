@@ -5,15 +5,15 @@ window.slideDataMap.set(4, `
   <div class="absolute -left-8 top-16 text-[300px] font-bold text-[#a31f1f]/[0.05] leading-none select-none">01</div>
 
   <div class="absolute top-14 left-24 flex items-center gap-4">
-    <span class="px-4 py-1.5 bg-[#a31f1f] text-white text-sm tracking-[0.3em] rounded-sm">紅色革命</span>
+    <span data-reveal data-delay="1" class="px-4 py-1.5 bg-[#a31f1f] text-white text-sm tracking-[0.3em] rounded-sm">紅色革命</span>
     <span class="text-[#a31f1f]/60 text-sm tracking-[0.25em]">REVOLUTION · 英雄之城</span>
   </div>
 
   <div class="absolute top-[120px] left-24 w-[640px]">
-    <h2 class="text-[50px] font-title text-[#1a1a1a] leading-[1.25] tracking-[0.03em]">
+    <h2 data-reveal data-delay="2" class="text-[50px] font-title text-[#1a1a1a] leading-[1.25] tracking-[0.03em]">
       南昌：<br/><span class="text-[#a31f1f]">人民軍隊的搖籃</span>
     </h2>
-    <p class="mt-6 text-[16px] text-[#3f3f3f] leading-[1.95]">
+    <p data-reveal data-delay="3" class="mt-6 text-[16px] text-[#3f3f3f] leading-[1.95]">
       南昌被譽為「英雄城」。近百年前，南昌城頭一聲槍響，拉開了中國共產黨獨立領導武裝鬥爭的序幕，
       人民軍隊由此誕生。走在南昌街頭，「八一」二字隨處可見，紅色基因已融入這座城市的血脈。
     </p>
@@ -46,13 +46,13 @@ window.slideDataMap.set(4, `
   <!-- 右侧图片 -->
   <div class="absolute right-24 top-[110px] w-[600px] h-[560px] grid grid-rows-[1fr_1fr] gap-4">
     <div class="relative rounded-lg overflow-hidden shadow-[0_16px_40px_rgba(0,0,0,0.15)]">
-      <img src="/assets/images/1796223441395750613-1796223160175-vysmumzk-IMG_4076.jpeg" alt="紅色基因展板" class="w-full h-full object-cover" />
+      <img data-reveal="img" data-delay="1" src="assets/images/1796223441395750613-1796223160175-vysmumzk-IMG_4076.jpeg" alt="紅色基因展板" class="w-full h-full object-cover" />
       <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent px-5 pb-4 pt-12">
         <p class="text-white text-sm tracking-wide">「打造傳承紅色基因的英雄之城」</p>
       </div>
     </div>
     <div class="relative rounded-lg overflow-hidden shadow-[0_16px_40px_rgba(0,0,0,0.15)]">
-      <img src="/assets/images/1796223442276216917-1796223159156-viufm4u2-IMG_4296.jpeg" alt="新四軍舊址" class="w-full h-full object-cover" />
+      <img data-reveal="img" data-delay="2" src="assets/images/1796223442276216917-1796223159156-viufm4u2-IMG_4296.jpeg" alt="新四軍舊址" class="w-full h-full object-cover" />
       <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent px-5 pb-4 pt-12">
         <p class="text-white text-sm tracking-wide">新四軍舊址 · 重溫抗戰歲月</p>
       </div>

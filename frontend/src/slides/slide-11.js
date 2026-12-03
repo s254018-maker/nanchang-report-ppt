@@ -53,7 +53,7 @@ window.slideDataMap.set(11, `
   <!-- 右側圖片 -->
   <div class="absolute right-24 top-[110px] w-[420px] h-[500px]">
     <div class="w-full h-full rounded-lg overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.2)] relative">
-      <img src="/assets/images/1796223442179970688-1796223159702-jxz6eg31-46060fe0-6aba-40f0-b793-21f0986ea232.jpeg" alt="滕王閣前合影" class="w-full h-full object-cover" />
+      <img data-reveal="img" data-delay="1" src="assets/images/1796223442179970688-1796223159702-jxz6eg31-46060fe0-6aba-40f0-b793-21f0986ea232.jpeg" alt="滕王閣前合影" class="w-full h-full object-cover" />
       <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-5 pb-5 pt-20">
         <p class="text-white text-[14px] tracking-wide">滕王閣前，我們留下這趟旅程的回憶</p>
       </div>

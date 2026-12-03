@@ -41,14 +41,14 @@ window.slideDataMap.set(9, `
   <!-- 右側圖片 -->
   <div class="absolute right-24 top-[130px] w-[560px]">
     <div class="rounded-lg overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.35)] border-2 border-white/30">
-      <img src="/assets/images/1796223440714704899-1796223160410-ve0zapm3-IMG_3992.jpeg" alt="方大特鋼" class="w-full h-[280px] object-cover" />
+      <img data-reveal="img" data-delay="1" src="assets/images/1796223440714704899-1796223160410-ve0zapm3-IMG_3992.jpeg" alt="方大特鋼" class="w-full h-[280px] object-cover" />
     </div>
     <div class="mt-4 flex gap-4">
       <div class="flex-1 rounded-lg overflow-hidden shadow-[0_16px_40px_rgba(0,0,0,0.3)] border-2 border-white/30">
-        <img src="/assets/images/1796223440769280723-1796223160587-vsfi9uik-IMG_4002.jpeg" alt="中央控制室" class="w-full h-[210px] object-cover" />
+        <img data-reveal="img" data-delay="2" src="assets/images/1796223440769280723-1796223160587-vsfi9uik-IMG_4002.jpeg" alt="中央控制室" class="w-full h-[210px] object-cover" />
       </div>
       <div class="w-[240px] rounded-lg overflow-hidden shadow-[0_16px_40px_rgba(0,0,0,0.3)] border-2 border-white/30">
-        <img src="/assets/images/1796223440814512934-1796223160667-417ulihi-IMG_4060.jpeg" alt="數碼互動展廳" class="w-full h-[210px] object-cover" />
+        <img data-reveal="img" data-delay="3" src="assets/images/1796223440814512934-1796223160667-417ulihi-IMG_4060.jpeg" alt="數碼互動展廳" class="w-full h-[210px] object-cover" />
       </div>
     </div>
     <div class="mt-4 text-center">

@@ -1,6 +1,6 @@
 window.slideDataMap.set(12, `
 <div class="w-[1440px] h-[810px] relative overflow-hidden font-body">
-  <img src="/assets/images/1796223442325977809-1796223159056-7utwrmfh-7d05809d-ab55-47ae-9a39-669bc608cab6.jpeg" alt="考察團合影" class="absolute inset-0 w-full h-full object-cover" />
+  <img data-reveal="img" data-delay="1" src="assets/images/1796223442325977809-1796223159056-7utwrmfh-7d05809d-ab55-47ae-9a39-669bc608cab6.jpeg" alt="考察團合影" class="absolute inset-0 w-full h-full object-cover" />
   <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a]/95 via-[#0a0a0a]/72 to-[#0a0a0a]/45"></div>
 
   <div class="absolute top-10 left-16 right-16 h-[1px] bg-gradient-to-r from-transparent via-[#c9a227]/60 to-transparent"></div>

@@ -5,16 +5,16 @@ window.slideDataMap.set(10, `
   <div class="absolute -right-4 -bottom-4 w-[360px] h-[360px] rounded-full border border-[#2d6a4f]/10"></div>
 
   <div class="absolute top-14 left-24 flex items-center gap-4">
-    <span class="px-4 py-1.5 bg-[#2d6a4f] text-white text-sm tracking-[0.3em] rounded-sm">教書育人</span>
+    <span data-reveal data-delay="1" class="px-4 py-1.5 bg-[#2d6a4f] text-white text-sm tracking-[0.3em] rounded-sm">教書育人</span>
     <span class="text-[#2d6a4f]/70 text-sm tracking-[0.25em]">EDUCATION · 國際視野</span>
   </div>
 
   <div class="absolute top-[120px] left-24 w-[600px]">
-    <h2 class="text-[44px] font-title text-[#16301f] leading-[1.28] tracking-[0.02em]">
+    <h2 data-reveal data-delay="2" class="text-[44px] font-title text-[#16301f] leading-[1.28] tracking-[0.02em]">
       南昌二中中加國際部<br/>
       <span class="text-[#2d6a4f] text-[34px]">多元而國際化的內地教育</span>
     </h2>
-    <p class="mt-6 text-[16px] text-[#33453a] leading-[1.95]">
+    <p data-reveal data-delay="3" class="mt-6 text-[16px] text-[#33453a] leading-[1.95]">
       走進南昌二中，與中加國際部的同學交流，讓我了解到內地教育並非只有單一的應試模式。
       這裡同樣重視素質教育、才藝培養與國際視野。校園裡有學生樂隊、社團活動，
       同學們在學業之外也有廣闊的舞台。
@@ -54,7 +54,7 @@ window.slideDataMap.set(10, `
   <!-- 右側圖片 -->
   <div class="absolute right-24 top-[110px] w-[610px] h-[570px] flex flex-col gap-4">
     <div class="relative flex-1 rounded-lg overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.16)]">
-      <img src="/assets/images/1796223441877789780-1796223159317-3q1dht49-c608d655-08f2-4337-a6a4-2cabf73d3ef0.jpeg" alt="南昌二中合影" class="w-full h-full object-cover" />
+      <img data-reveal="img" data-delay="1" src="assets/images/1796223441877789780-1796223159317-3q1dht49-c608d655-08f2-4337-a6a4-2cabf73d3ef0.jpeg" alt="南昌二中合影" class="w-full h-full object-cover" />
       <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
       <div class="absolute bottom-4 left-5">
         <p class="text-white text-[15px] font-semibold tracking-wide">樂善堂梁銶琚書院 × 南昌二中</p>
@@ -63,11 +63,11 @@ window.slideDataMap.set(10, `
     </div>
     <div class="h-[240px] flex gap-4">
       <div class="flex-1 rounded-lg overflow-hidden shadow-[0_16px_40px_rgba(0,0,0,0.16)] relative">
-        <img src="/assets/images/1796223442536519442-1796223156841-tqtl6r5x-IMG_4432.jpeg" class="w-full h-full object-cover" alt="國際部表演" />
+        <img data-reveal="img" data-delay="2" src="assets/images/1796223442536519442-1796223156841-tqtl6r5x-IMG_4432.jpeg" class="w-full h-full object-cover" alt="國際部表演" />
         <div class="absolute bottom-0 left-0 right-0 bg-black/65 px-3 py-2"><p class="text-white text-[12px]">Welcome to the International Department</p></div>
       </div>
       <div class="flex-1 rounded-lg overflow-hidden shadow-[0_16px_40px_rgba(0,0,0,0.16)] relative">
-        <img src="/assets/images/1796223442583829870-1796223159391-iw94yl1v-IMG_4423.jpeg" class="w-full h-full object-cover" alt="南昌二中校園" />
+        <img data-reveal="img" data-delay="3" src="assets/images/1796223442583829870-1796223159391-iw94yl1v-IMG_4423.jpeg" class="w-full h-full object-cover" alt="南昌二中校園" />
         <div class="absolute bottom-0 left-0 right-0 bg-black/65 px-3 py-2"><p class="text-white text-[12px]">「勤樸肅毅」· 南昌二中校訓</p></div>
       </div>
     </div>

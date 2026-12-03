@@ -43,19 +43,19 @@ window.slideDataMap.set(7, `
       <!-- 右側圖片拼貼 -->
       <div class="flex-1 grid grid-cols-2 grid-rows-2 gap-4">
         <div class="relative rounded overflow-hidden shadow-2xl">
-          <img src="/assets/images/1796223440865393833-1796223160336-rjs0n24g-IMG_4072.jpeg" alt="贛發繡" class="w-full h-full object-cover" />
+          <img data-reveal="img" data-delay="1" src="assets/images/1796223440865393833-1796223160336-rjs0n24g-IMG_4072.jpeg" alt="贛發繡" class="w-full h-full object-cover" />
           <div class="absolute bottom-0 left-0 right-0 bg-black/75 px-3 py-2"><p class="text-white text-[12px]">贛發繡 · 以髮為線</p></div>
         </div>
         <div class="relative rounded overflow-hidden shadow-2xl">
-          <img src="/assets/images/1796223440921321702-1796223159919-b2bp0orl-IMG_4073.jpeg" alt="繩金塔模型" class="w-full h-full object-cover" />
+          <img data-reveal="img" data-delay="2" src="assets/images/1796223440921321702-1796223159919-b2bp0orl-IMG_4073.jpeg" alt="繩金塔模型" class="w-full h-full object-cover" />
           <div class="absolute bottom-0 left-0 right-0 bg-black/75 px-3 py-2"><p class="text-white text-[12px]">繩金塔 · 古建模型</p></div>
         </div>
         <div class="relative rounded overflow-hidden shadow-2xl">
-          <img src="/assets/images/1796223440972304503-1796223159860-4q0mr2ae-IMG_4074.jpeg" alt="青銅雁魚燈" class="w-full h-full object-cover" />
+          <img data-reveal="img" data-delay="3" src="assets/images/1796223440972304503-1796223159860-4q0mr2ae-IMG_4074.jpeg" alt="青銅雁魚燈" class="w-full h-full object-cover" />
           <div class="absolute bottom-0 left-0 right-0 bg-black/75 px-3 py-2"><p class="text-white text-[12px]">青銅雁魚燈 · 環保設計</p></div>
         </div>
         <div class="relative rounded overflow-hidden shadow-2xl">
-          <img src="/assets/images/1796223441290816244-1796223159625-6ggmf62h-IMG_4075.jpeg" alt="南昌銘文青銅燈" class="w-full h-full object-cover" />
+          <img data-reveal="img" data-delay="4" src="assets/images/1796223441290816244-1796223159625-6ggmf62h-IMG_4075.jpeg" alt="南昌銘文青銅燈" class="w-full h-full object-cover" />
           <div class="absolute bottom-0 left-0 right-0 bg-black/75 px-3 py-2"><p class="text-white text-[12px]">「南昌」銘文青銅燈</p></div>
         </div>
       </div>

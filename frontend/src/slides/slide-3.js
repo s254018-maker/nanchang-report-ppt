@@ -1,7 +1,7 @@
 window.slideDataMap.set(3, `
 <div class="w-[1440px] h-[810px] relative overflow-hidden bg-[#0f1418] font-body">
   <!-- 背景图（暗处理） -->
-  <img src="/assets/images/1796223441342482113-1796223160468-vacdej6g-IMG_4119.jpeg" alt="南昌城市規劃館" class="absolute inset-0 w-full h-full object-cover opacity-45" />
+  <img data-reveal="img" data-delay="1" src="assets/images/1796223441342482113-1796223160468-vacdej6g-IMG_4119.jpeg" alt="南昌城市規劃館" class="absolute inset-0 w-full h-full object-cover opacity-45" />
   <div class="absolute inset-0 bg-gradient-to-r from-[#0a0d10]/95 via-[#0a0d10]/80 to-[#0a0d10]/30"></div>
 
   <div class="relative h-full flex flex-col justify-center pl-24 pr-[560px]">
@@ -60,7 +60,7 @@ window.slideDataMap.set(3, `
 
   <!-- 右侧图片卡片 -->
   <div class="absolute right-16 top-1/2 -translate-y-1/2 w-[440px] h-[520px] rounded-lg overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.6)] border border-white/10">
-    <img src="/assets/images/1796223441342482113-1796223160468-vacdej6g-IMG_4119.jpeg" alt="城市沙盤" class="w-full h-full object-cover" />
+    <img data-reveal="img" data-delay="2" src="assets/images/1796223441342482113-1796223160468-vacdej6g-IMG_4119.jpeg" alt="城市沙盤" class="w-full h-full object-cover" />
     <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/85 to-transparent p-6 pt-16">
       <p class="text-white text-sm tracking-[0.1em]">南昌城市規劃館 · 城市沙盤</p>
       <p class="text-[#c9a227] text-xs mt-1 tracking-[0.15em]">俯瞰這座英雄城的發展藍圖</p>
