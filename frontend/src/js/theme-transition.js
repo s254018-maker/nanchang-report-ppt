@@ -1,33 +1,31 @@
 /**
  * 主題轉場控制器
- * 進入四大主題的首頁時，播放該主題專屬的過場動畫
- * 紅色革命 / 傳統文化 / 現代城市科技 / 教書育人國際視野
+ * - 進入四大主題首頁時播放該主題專屬的 CSS 過場
+ * - 滕王閣 → 南昌新城（傳統文化 → 現代城市）播放 Canvas 電影級轉場
  */
 
-// 每個主題首頁播放的過場（page 從 1 開始）
+import { mountPavilionMorph, PAVILION_DURATION } from './transitions/pavilion-morph.js'
+
+// 四大主題首頁（page 從 1 開始）
 export const THEME_TRANSITIONS = {
-    // 紅色革命 ①
     4: {
         kind: 'revolution',
         num: 'Ⅰ',
         cn: '紅色革命',
         en: 'RED REVOLUTION · HERO CITY',
     },
-    // 傳統文化 ②
     6: {
         kind: 'culture',
         num: 'Ⅱ',
         cn: '傳統文化',
         en: 'TRADITION & HERITAGE',
     },
-    // 現代城市與科技 ③
     8: {
         kind: 'city',
         num: 'Ⅲ',
         cn: '現代城市與科技',
         en: 'MODERN CITY · TECHNOLOGY',
     },
-    // 教書育人 · 國際視野 ④
     10: {
         kind: 'education',
         num: 'Ⅳ',
@@ -36,12 +34,17 @@ export const THEME_TRANSITIONS = {
     },
 }
 
-const DURATION = 1500 // 總時長 ms
+// 滕王閣 → 現代南昌：專屬 Canvas 過場，觸發條件為「進入第 8 頁」
+export const PAVILION_TRANSITION_PAGE = 8
+
+const DURATION = 1500
+const PAVILION_MS = PAVILION_DURATION * 1000
 
 export class ThemeTransition {
     constructor() {
         this.el = null
         this.timer = null
+        this.pavilion = null
         this.build()
     }
 
@@ -51,20 +54,35 @@ export class ThemeTransition {
         document.body.appendChild(this.el)
     }
 
+    /** 清理上一個動畫 */
+    reset() {
+        clearTimeout(this.timer)
+        if (this.pavilion) {
+            this.pavilion.destroy()
+            this.pavilion = null
+        }
+        this.el.className = ''
+        this.el.innerHTML = ''
+        this.el.style.cssText = ''
+    }
+
     /**
      * 播放指定主題的過場
      * @param {number} pageNum 1 開始的頁碼
      */
     play(pageNum) {
+        // 第 8 頁優先播放滕王閣→現代城市 的 Canvas 轉場
+        if (pageNum === PAVILION_TRANSITION_PAGE) {
+            this.playPavilion(pageNum)
+            return
+        }
+
         const cfg = THEME_TRANSITIONS[pageNum]
         if (!cfg) return
 
-        clearTimeout(this.timer)
+        this.reset()
 
-        this.el.className = ''
         this.el.innerHTML = this.template(cfg)
-
-        // 強制 reflow 後再加動畫類，確保動畫重新觸發
         void this.el.offsetWidth
         this.el.classList.add('showing')
         requestAnimationFrame(() => {
@@ -74,11 +92,44 @@ export class ThemeTransition {
         this.timer = setTimeout(() => {
             this.el.classList.remove('animate')
             this.el.classList.remove('showing')
-            setTimeout(() => {
-                this.el.className = ''
-                this.el.innerHTML = ''
-            }, 380)
+            setTimeout(() => this.reset(), 380)
         }, DURATION)
+    }
+
+    /** 滕王閣 → 南昌新城 電影級轉場 */
+    playPavilion(pageNum) {
+        this.reset()
+        this.el.classList.add('showing', 'tt-pavilion')
+
+        const poem = document.createElement('div')
+        poem.className = 'tt-pavilion-poem'
+        poem.innerHTML = `
+            <div class="p-main">落霞與孤鶩齊飛　秋水共長天一色</div>
+            <div class="p-sub">豫章故郡　→　南昌新圖</div>`
+
+        const stageLabel = document.createElement('div')
+        stageLabel.className = 'tt-stage-label'
+
+        this.el.appendChild(poem)
+        this.el.appendChild(stageLabel)
+
+        this.pavilion = mountPavilionMorph(this.el, (p) => {
+            stageLabel.textContent = this.stageText(p)
+        })
+
+        this.timer = setTimeout(() => {
+            this.el.classList.remove('showing')
+            setTimeout(() => this.reset(), 500)
+        }, PAVILION_MS + 100)
+    }
+
+    /** 依進度切換字幕 */
+    stageText(p) {
+        if (p < 0.2) return '盛唐遺韻 · 滕王閣'
+        if (p < 0.45) return '孤鶩齊飛 · 結構分解'
+        if (p < 0.7) return '歲月流轉 · 飛檐化韻'
+        if (p < 0.92) return '古今交融 · 整合重組'
+        return '南昌新圖 · 都市與大橋'
     }
 
     template(cfg) {

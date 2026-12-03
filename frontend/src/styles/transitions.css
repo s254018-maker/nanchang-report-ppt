@@ -458,3 +458,92 @@
         animation-duration: 0.01ms !important;
     }
 }
+
+/* ============================================================
+   滕王閣 → 南昌新城（Canvas 電影級轉場）
+   ============================================================ */
+#theme-transition.tt-pavilion {
+    background: #0b192c;
+}
+
+#theme-transition.tt-pavilion canvas {
+    position: absolute;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+}
+
+/* 字幕條：底部居中，隨階段淡入淡出 */
+.tt-stage-label {
+    position: absolute;
+    left: 50%;
+    bottom: 5.2vh;
+    transform: translateX(-50%);
+    padding: 10px 30px;
+    border-radius: 999px;
+    background: rgba(11, 25, 44, 0.42);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    color: #fef3c7;
+    font-family: "Noto Serif SC", "Songti SC", serif;
+    font-size: clamp(13px, 1.15vw, 18px);
+    letter-spacing: 0.3em;
+    text-indent: 0.3em;
+    white-space: nowrap;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+    animation: tt-label-in 0.7s 0.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+    z-index: 2;
+}
+
+.tt-stage-label::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 12px;
+    border-radius: 50%;
+    background: #fbbf24;
+    box-shadow: 0 0 10px #fbbf24;
+    vertical-align: middle;
+}
+
+@keyframes tt-label-in {
+    0%   { opacity: 0; transform: translateX(-50%) translateY(14px); }
+    100% { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* 頂部詩句 */
+.tt-pavilion-poem {
+    position: absolute;
+    top: 4.5vh;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    color: #fff7ed;
+    font-family: "KaiTi", "STKaiti", "BiauKai", "DFKai-SB", "Noto Serif SC", serif;
+    z-index: 2;
+    pointer-events: none;
+    animation: tt-poem-in 1s 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.tt-pavilion-poem .p-main {
+    font-size: clamp(20px, 2.1vw, 34px);
+    letter-spacing: 0.22em;
+    text-indent: 0.22em;
+    text-shadow: 0 4px 30px rgba(0, 0, 0, 0.6);
+}
+
+.tt-pavilion-poem .p-sub {
+    margin-top: 8px;
+    font-size: clamp(11px, 0.9vw, 15px);
+    letter-spacing: 0.4em;
+    text-indent: 0.4em;
+    opacity: 0.72;
+}
+
+@keyframes tt-poem-in {
+    0%   { opacity: 0; transform: translateX(-50%) translateY(-18px); }
+    100% { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
