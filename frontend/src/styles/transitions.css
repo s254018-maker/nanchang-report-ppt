@@ -547,3 +547,167 @@
     0%   { opacity: 0; transform: translateX(-50%) translateY(-18px); }
     100% { opacity: 1; transform: translateX(-50%) translateY(0); }
 }
+
+/* ============================================================
+   封面動態開場：中國風 + 科技感 + 荷花半透明襯托
+   ============================================================ */
+.cover-stage {
+    perspective: 1200px;
+    transform-style: preserve-3d;
+}
+
+/* 每一層通用入場 */
+.cover-layer {
+    opacity: 0;
+    transform: translateY(28px) scale(0.97);
+    filter: blur(5px);
+    transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                filter 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.slide.active .cover-layer {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+}
+
+/* 逐層延遲：每層相隔 0.3s */
+.slide.active .cover-layer--sky       { transition-delay: 0.00s; }
+.slide.active .cover-layer--lotus     { transition-delay: 0.10s; }
+.slide.active .cover-layer--pavilion  { transition-delay: 0.30s; }
+.slide.active .cover-layer--near      { transition-delay: 0.60s; }
+.slide.active .cover-layer--river     { transition-delay: 0.90s; }
+.slide.active .cover-layer--skyline   { transition-delay: 1.20s; }
+.slide.active .cover-layer--upsky     { transition-delay: 1.50s; }
+.slide.active .cover-layer--subject   { transition-delay: 1.80s; }
+.slide.active .cover-layer--title     { transition-delay: 2.10s; }
+.slide.active .cover-layer--meta      { transition-delay: 2.40s; }
+
+/* 天空背景：中國風墨色 + 科技深空 */
+.cover-sky {
+    background:
+        radial-gradient(ellipse 80% 60% at 50% 120%, rgba(140, 28, 19, 0.55) 0%, transparent 55%),
+        radial-gradient(ellipse 60% 50% at 80% 20%, rgba(201, 162, 39, 0.22) 0%, transparent 45%),
+        linear-gradient(180deg, #0f1724 0%, #1a2332 35%, #3d2430 70%, #5c2e2a 100%);
+}
+
+/* 科技粒子/星點 */
+.cover-stars {
+    background-image:
+        radial-gradient(1.2px 1.2px at 12% 18%, rgba(255,255,255,0.85), transparent),
+        radial-gradient(1.5px 1.5px at 35% 12%, rgba(255,255,255,0.65), transparent),
+        radial-gradient(1px 1px at 55% 22%, rgba(255,223,128,0.8), transparent),
+        radial-gradient(1.3px 1.3px at 78% 16%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1px 1px at 88% 34%, rgba(255,223,128,0.6), transparent),
+        radial-gradient(1.6px 1.6px at 22% 38%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1.1px 1.1px at 66% 42%, rgba(255,255,255,0.55), transparent);
+    animation: cover-twinkle 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes cover-twinkle {
+    0%   { opacity: 0.55; }
+    100% { opacity: 1; }
+}
+
+/* 荷花背景：半透明、緩慢漂浮 */
+.cover-lotus {
+    opacity: 0.14 !important;
+    transform-origin: center;
+    animation: cover-float 12s ease-in-out infinite alternate;
+}
+
+@keyframes cover-float {
+    0%   { transform: translateY(0) scale(1); }
+    100% { transform: translateY(-16px) scale(1.03); }
+}
+
+/* 江面：科技感網格倒影 */
+.cover-river {
+    background:
+        linear-gradient(180deg, rgba(20, 35, 55, 0.55) 0%, rgba(10, 18, 30, 0.92) 100%),
+        repeating-linear-gradient(90deg, rgba(120, 200, 255, 0.08) 0px, rgba(120, 200, 255, 0.08) 1px, transparent 1px, transparent 48px),
+        repeating-linear-gradient(0deg, rgba(120, 200, 255, 0.05) 0px, rgba(120, 200, 255, 0.05) 1px, transparent 1px, transparent 24px);
+    box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.35);
+}
+
+/* 天際線與建築剪影 */
+.cover-skyline svg,
+.cover-pavilion svg,
+.cover-near svg {
+    filter: drop-shadow(0 4px 24px rgba(0, 0, 0, 0.45));
+}
+
+/* 天空光效 */
+.cover-upsky-ray {
+    position: absolute;
+    top: -30%;
+    left: 50%;
+    width: 2px;
+    height: 140%;
+    background: linear-gradient(180deg, rgba(255, 235, 180, 0) 0%, rgba(255, 235, 180, 0.55) 50%, rgba(255, 235, 180, 0) 100%);
+    transform-origin: top center;
+    transform: rotate(18deg);
+    filter: blur(1px);
+    animation: cover-ray-sweep 4s ease-in-out infinite alternate;
+}
+
+.cover-upsky-ray:nth-child(2) {
+    transform: rotate(-14deg);
+    animation-delay: -2s;
+    opacity: 0.6;
+}
+
+@keyframes cover-ray-sweep {
+    0%   { opacity: 0.25; transform: rotate(18deg) scaleY(0.9); }
+    100% { opacity: 0.65; transform: rotate(22deg) scaleY(1.05); }
+}
+
+/* 主標題「江西南昌」：書法字 + 金色漸變 + 豪邁氣勢 */
+.cover-title-text {
+    font-family: "Ma Shan Zheng", "Zhi Mang Xing", "KaiTi", "STKaiti", "Noto Serif SC", cursive;
+    font-size: 170px;
+    line-height: 1;
+    letter-spacing: 0.12em;
+    background: linear-gradient(180deg, #fff8e6 0%, #f0dca8 45%, #c9a227 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow:
+        0 6px 0 rgba(107, 60, 16, 0.35),
+        0 14px 40px rgba(0, 0, 0, 0.65),
+        0 0 80px rgba(201, 162, 39, 0.35);
+    filter: drop-shadow(0 0 18px rgba(201, 162, 39, 0.25));
+}
+
+/* 主题文字 */
+.cover-subject-text {
+    font-family: "Noto Serif SC", "Songti SC", serif;
+    letter-spacing: 0.08em;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.7);
+}
+
+/* 掃描線：科技感 */
+.cover-scanline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent 0%, rgba(120, 200, 255, 0.8) 50%, transparent 100%);
+    opacity: 0.55;
+    filter: blur(1px);
+    animation: cover-scan-sweep 5s linear infinite;
+}
+
+@keyframes cover-scan-sweep {
+    0%   { top: 0%; opacity: 0; }
+    10%  { opacity: 0.6; }
+    90%  { opacity: 0.6; }
+    100% { top: 100%; opacity: 0; }
+}
+
+/* 頂部/底部裝飾線 */
+.cover-rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgba(201, 162, 39, 0.75) 50%, transparent 100%);
+}
