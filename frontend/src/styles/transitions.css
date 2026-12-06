@@ -590,22 +590,22 @@
     animation: cover-layer-in 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* 逐層延遲：每層相隔 0.3s */
-.slide.active .cover-layer--sky       { animation-delay: 0.00s; }
-.slide.active .cover-layer--lotus     { animation-delay: 0.30s; }
+/* 逐層延遲：每層相隔 0.3s
+   新封面順序：底圖 → 路樹 → 滕王閣 → 江面 → 天際線/落雁 → 光暈 → 文字 */
+.slide.active .cover-layer--base      { animation-delay: 0.00s; }
+.slide.active .cover-layer--roadtree  { animation-delay: 0.30s; }
 .slide.active .cover-layer--pavilion  { animation-delay: 0.60s; }
-.slide.active .cover-layer--near      { animation-delay: 0.90s; }
-.slide.active .cover-layer--river     { animation-delay: 1.20s; }
-.slide.active .cover-layer--skyline   { animation-delay: 1.50s; }
-.slide.active .cover-layer--upsky     { animation-delay: 1.80s; }
-.slide.active .cover-layer--subject   { animation-delay: 2.10s; }
-.slide.active .cover-layer--title     { animation-delay: 2.40s; }
-.slide.active .cover-layer--meta      { animation-delay: 2.70s; }
+.slide.active .cover-layer--river     { animation-delay: 0.90s; }
+.slide.active .cover-layer--skyline   { animation-delay: 1.20s; }
+.slide.active .cover-layer--glow      { animation-delay: 1.50s; }
+.slide.active .cover-layer--subject   { animation-delay: 1.80s; }
+.slide.active .cover-layer--title     { animation-delay: 2.10s; }
+.slide.active .cover-layer--meta      { animation-delay: 2.40s; }
 
-/* 天空與星點作為底層，只做淡入，不做位移 */
-.slide.active .cover-layer--sky {
+/* 底圖只做淡入，不做位移 */
+.slide.active .cover-layer--base {
     animation-name: cover-fade-in;
-    animation-duration: 1.6s;
+    animation-duration: 1.4s;
 }
 
 @keyframes cover-fade-in {
@@ -613,7 +613,62 @@
     to   { opacity: 1; }
 }
 
-/* 天空背景：中國風墨色 + 科技深空 */
+/* ============================================================
+   新封面：夕陽滕王閣實拍圖分層揭示
+   ============================================================ */
+.cover-base,
+.cover-reveal {
+    background-image: url('../assets/images/cover-sunset.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* 底圖稍暗，讓後續分層有「亮起來」的感覺 */
+.cover-base {
+    filter: brightness(0.55) contrast(1.05);
+    transform: scale(1.02);
+}
+
+/* 分層揭示層：正常亮度，用 mask 只顯示對應區域 */
+.cover-reveal {
+    filter: brightness(1.05) saturate(1.08);
+}
+
+/* 路樹層：底部 0–38% */
+.cover-reveal--roadtree {
+    -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 36%, rgba(0,0,0,0) 46%);
+    mask-image: linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 36%, rgba(0,0,0,0) 46%);
+}
+
+/* 滕王閣層：中下 25–74% */
+.cover-reveal--pavilion {
+    -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0) 20%, rgba(0,0,0,1) 30%, rgba(0,0,0,1) 74%, rgba(0,0,0,0) 84%);
+    mask-image: linear-gradient(to top, rgba(0,0,0,0) 20%, rgba(0,0,0,1) 30%, rgba(0,0,0,1) 74%, rgba(0,0,0,0) 84%);
+}
+
+/* 江面層：中 48–88% */
+.cover-reveal--river {
+    -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0) 48%, rgba(0,0,0,1) 58%, rgba(0,0,0,1) 88%, rgba(0,0,0,0) 96%);
+    mask-image: linear-gradient(to top, rgba(0,0,0,0) 48%, rgba(0,0,0,1) 58%, rgba(0,0,0,1) 88%, rgba(0,0,0,0) 96%);
+}
+
+/* 天際線與落雁層：上 68–100% */
+.cover-reveal--skyline {
+    -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0) 68%, rgba(0,0,0,1) 78%);
+    mask-image: linear-gradient(to top, rgba(0,0,0,0) 68%, rgba(0,0,0,1) 78%);
+}
+
+/* 整體夕陽光暈 */
+.cover-glow {
+    background:
+        radial-gradient(ellipse 90% 70% at 18% 28%, rgba(255, 200, 100, 0.18) 0%, transparent 45%),
+        radial-gradient(ellipse 70% 55% at 85% 22%, rgba(255, 160, 90, 0.12) 0%, transparent 40%);
+    mix-blend-mode: screen;
+    pointer-events: none;
+}
+
+/* 保留旧天空背景类（兼容其它可能引用） */
 .cover-sky {
     background:
         radial-gradient(ellipse 80% 60% at 50% 120%, rgba(140, 28, 19, 0.55) 0%, transparent 55%),
