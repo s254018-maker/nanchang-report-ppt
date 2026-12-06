@@ -561,28 +561,57 @@
     opacity: 0;
     transform: translateY(28px) scale(0.97);
     filter: blur(5px);
-    transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-                filter 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    /* 不使用 transition：改用 keyframes，避免「初始即终态」导致动画被跳过 */
 }
 
+/* ============================================================
+   封面分層入場動畫（keyframes 版）
+   —— 打開文件即可播放，不依賴 active 類的過渡起始態
+   每層相隔 0.3s，符合「前後相隔 0.3 秒」的要求
+   ============================================================ */
+@keyframes cover-layer-in {
+    0% {
+        opacity: 0;
+        transform: translateY(30px) scale(0.965);
+        filter: blur(6px);
+    }
+    60% {
+        filter: blur(0.6px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* 各層延遲（0.3s 階梯）：入場動畫本體 */
 .slide.active .cover-layer {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0);
+    animation: cover-layer-in 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* 逐層延遲：每層相隔 0.3s */
-.slide.active .cover-layer--sky       { transition-delay: 0.00s; }
-.slide.active .cover-layer--lotus     { transition-delay: 0.10s; }
-.slide.active .cover-layer--pavilion  { transition-delay: 0.30s; }
-.slide.active .cover-layer--near      { transition-delay: 0.60s; }
-.slide.active .cover-layer--river     { transition-delay: 0.90s; }
-.slide.active .cover-layer--skyline   { transition-delay: 1.20s; }
-.slide.active .cover-layer--upsky     { transition-delay: 1.50s; }
-.slide.active .cover-layer--subject   { transition-delay: 1.80s; }
-.slide.active .cover-layer--title     { transition-delay: 2.10s; }
-.slide.active .cover-layer--meta      { transition-delay: 2.40s; }
+.slide.active .cover-layer--sky       { animation-delay: 0.00s; }
+.slide.active .cover-layer--lotus     { animation-delay: 0.30s; }
+.slide.active .cover-layer--pavilion  { animation-delay: 0.60s; }
+.slide.active .cover-layer--near      { animation-delay: 0.90s; }
+.slide.active .cover-layer--river     { animation-delay: 1.20s; }
+.slide.active .cover-layer--skyline   { animation-delay: 1.50s; }
+.slide.active .cover-layer--upsky     { animation-delay: 1.80s; }
+.slide.active .cover-layer--subject   { animation-delay: 2.10s; }
+.slide.active .cover-layer--title     { animation-delay: 2.40s; }
+.slide.active .cover-layer--meta      { animation-delay: 2.70s; }
+
+/* 天空與星點作為底層，只做淡入，不做位移 */
+.slide.active .cover-layer--sky {
+    animation-name: cover-fade-in;
+    animation-duration: 1.6s;
+}
+
+@keyframes cover-fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
 
 /* 天空背景：中國風墨色 + 科技深空 */
 .cover-sky {

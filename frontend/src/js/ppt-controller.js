@@ -78,23 +78,51 @@ export class PPTController {
         
         // 验证页码有效性
         if (!isNaN(pageNum) && targetIndex >= 0 && targetIndex < this.totalSlides) {
-            // 移除默认的第一页激活状态
-            if (this.slides[0]) {
-                this.slides[0].classList.remove('active')
-            }
-            
-            // 设置目标页为激活状态
             this.currentIndex = targetIndex
-            if (this.slides[targetIndex]) {
-                this.slides[targetIndex].classList.add('active')
-            }
         } else {
             console.warn(`无效的页码参数: ${pageParam}，将显示第 1 页`)
+            this.currentIndex = 0
             // 无效页码时也更新 URL 为 page=1
             urlParams.set('page', '1')
             const newUrl = `${window.location.pathname}?${urlParams.toString()}`
             window.history.replaceState({}, '', newUrl)
         }
+
+        // 首屏入场：先以「未激活」状态渲染一帧，再添加 active，
+        // 让封面分层动画与内页元素揭示在打开文件时就自动播放一次。
+        this.playIntro(this.currentIndex)
+    }
+
+    /**
+     * 首次进入时的入场动画
+     * 关键点：必须让浏览器先完成一次「无 active」的绘制，
+     * 再添加 active 类，CSS 过渡才会从初始态跑起来。
+     */
+    playIntro(index) {
+        const target = this.slides[index]
+        if (!target) return
+
+        // 确保所有页都处于未激活状态
+        this.slides.forEach((s) => s.classList.remove('active'))
+
+        // 先强制样式计算 + 双 rAF，确保初始态已被浏览器绘制
+        void target.offsetWidth
+
+        const activate = () => {
+            target.classList.add('active')
+            this.updateUI()
+        }
+
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                // 字体与图片就绪后再播放，避免动画过程中文字跳版
+                const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve()
+                Promise.race([
+                    fontsReady,
+                    new Promise((r) => setTimeout(r, 300)),
+                ]).then(() => setTimeout(activate, 60))
+            })
+        })
     }
     
     loadSlides() {
@@ -114,11 +142,11 @@ export class PPTController {
         }
         
         // 插入每一页
+        // 注意：此处先不加 active，首次入场动画由 initializePage() 里的 playIntro() 触发，
+        // 否则元素插入瞬间就已处于「激活」终态，CSS 过渡没有起点可播放。
         pageNumbers.forEach((pageNum, idx) => {
             const slideDiv = document.createElement('div')
             slideDiv.className = 'slide'
-            // 默认第一页激活（如果没有 URL 参数会使用这个）
-            if (idx === 0) slideDiv.classList.add('active')
             
             // 解析 HTML 字符串
             const htmlContent = window.slideDataMap.get(pageNum)
